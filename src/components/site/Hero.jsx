@@ -60,7 +60,7 @@ export default function Hero() {
             </figure>
 
             <figure className="absolute left-[-1%] top-[42%] z-20 w-[61%] -rotate-[5deg] sm:top-[39%] lg:left-[-13%] lg:top-[43%] lg:w-[68%]">
-              <Image src={PHOTOS.drumming} alt="View from behind the drummer across the kit towards the crowd" className="h-[190px] w-full sm:h-[245px] lg:h-[255px]" />
+              <Image src={PHOTOS.drummer} alt="View from behind the drummer across the kit towards the crowd" className="h-[190px] w-full sm:h-[245px] lg:h-[255px]" />
               <Tape className="-top-3 right-[16%] rotate-6" />
               <figcaption className="mt-2 font-mono text-[8px] uppercase tracking-[0.2em] text-bone/45">FEEL IT FROM THE BACKLINE</figcaption>
             </figure>
