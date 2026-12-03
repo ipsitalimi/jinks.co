@@ -1,8 +1,25 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
-import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
-import { NotFound } from "@/components/NotFound";
-import { Toaster } from "@/components/ui/sonner";
 import appCss from "@/index.css?url";
+
+function SiteError({ error }) {
+  return (
+    <main className="min-h-screen bg-[#111] p-10 text-[#f5f0e8]">
+      <h1 className="font-display text-4xl">Something went wrong.</h1>
+      <p className="mt-4 font-mono text-sm text-[#ff7900]">
+        {error?.message ?? "An unexpected error occurred."}
+      </p>
+    </main>
+  );
+}
+
+function SiteNotFound() {
+  return (
+    <main className="min-h-screen bg-[#111] p-10 text-[#f5f0e8]">
+      <h1 className="font-display text-6xl">404 — LOST?</h1>
+      <a className="mt-6 inline-block font-mono underline" href="/">Back to JINKS</a>
+    </main>
+  );
+}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -26,20 +43,11 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
     ],
   }),
-  errorComponent: DefaultCatchBoundary,
-  notFoundComponent: () => <NotFound />,
+  errorComponent: SiteError,
+  notFoundComponent: SiteNotFound,
   shellComponent: RootDocument,
-  component: RootComponent,
+  component: () => <Outlet />,
 });
-
-function RootComponent() {
-  return (
-    <>
-      <Outlet />
-      <Toaster />
-    </>
-  );
-}
 
 function RootDocument({ children }) {
   return (
